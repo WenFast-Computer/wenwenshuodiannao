@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文文说电脑 | 电脑博主个人站</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #f8f9ff 0%, #eef5ff 100%);
+            color: #333;
+        }
+        /* 顶部导航栏 */
+        header {
+            background: linear-gradient(90deg, #9370DB, #4169E1);
+            padding: 15px 40px;
+            box-shadow: 0 2px 12px rgba(100, 80, 220, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 99;
+        }
+        .nav-box {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            color: #fff;
+            font-size: 26px;
+            font-weight: bold;
+        }
+        .nav-link a {
+            color: white;
+            text-decoration: none;
+            margin: 0 12px;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+        .nav-link a:hover {
+            color: #87CEFA;
+        }
+        /* 弹窗遮罩 */
+        .mask {
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0,0,0,0.6);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .pop-box {
+            width: 420px;
+            background: #fff;
+            border-radius: 14px;
+            padding: 30px;
+            border: 3px solid #9370DB;
+            text-align: center;
+        }
+        .pop-box h2 {
+            color: #4169E1;
+            margin-bottom: 15px;
+        }
+        .pop-box p {
+            line-height: 1.7;
+            color: #555;
+            margin-bottom: 25px;
+        }
+        .close-btn {
+            padding: 10px 30px;
+            background: linear-gradient(90deg, #9370DB, #4169E1);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .close-btn:hover {
+            opacity: 0.85;
+        }
+        /* 主容器 */
+        .container {
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 0 30px;
+        }
+        .title-block {
+            text-align: center;
+            margin: 50px 0;
+        }
+        .title-block h1 {
+            font-size: 38px;
+            background: linear-gradient(90deg, #9370DB, #4169E1);
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 12px;
+        }
+        .title-block span {
+            color: #777;
+            font-size: 17px;
+        }
+        /* 卡片通用样式 */
+        .card-wrap {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 28px;
+            margin: 40px 0;
+        }
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 4px 16px rgba(147, 112, 219, 0.15);
+            border-top: 5px solid #87CEFA;
+            transition: transform 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-6px);
+        }
+        .card h3 {
+            color: #9370DB;
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+        .card p {
+            color: #666;
+            line-height: 1.6;
+        }
+        /* 板块标题 */
+        .section-title {
+            font-size: 26px;
+            border-left: 6px solid #4169E1;
+            padding-left: 14px;
+            margin: 60px 0 20px;
+            color: #333;
+        }
+        /* 底部页脚 */
+        footer {
+            margin-top: 80px;
+            background: linear-gradient(90deg, #4169E1, #9370DB);
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 打开自动弹窗 -->
+    <div class="mask" id="popMask">
+        <div class="pop-box">
+            <h2>欢迎来到我的电脑博主个人站</h2>
+            <p>大家好，我是文文，专注电脑硬件、装机、系统优化、免费软件分享！<br>本地 localhost 专属站点，所有教程资源免费看</p>
+            <button class="close-btn" onclick="closePop()">进入网站</button>
+        </div>
+    </div>
+
+    <!-- 导航栏 -->
+    <header>
+        <div class="nav-box">
+            <div class="logo">文文说电脑</div>
+            <div class="nav-link">
+                <a href="#home">首页</a>
+                <a href="#intro">博主介绍</a>
+                <a href="#eval">硬件测评</a>
+                <a href="#install">装机教程</a>
+                <a href="#soft">软件资源</a>
+                <a href="#video">视频合集</a>
+                <a href="#msg">留言板</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container" id="home">
+        <div class="title-block">
+            <h1>电脑博主个人本地网站</h1>
+            <span>紫蓝白科技主题 | localhost 本地专用 | 硬件/装机/系统/软件全收录</span>
+        </div>
+
+        <!-- 博主介绍板块 -->
+        <h2 class="section-title" id="intro">博主介绍</h2>
+        <div class="card-wrap">
+            <div class="card">
+                <h3>关于我</h3>
+                <p>专注二手笔记本、台式机装机、Windows系统优化、底层工具开发，平价电脑方案分享，性价比硬件测评。</p>
+            </div>
+            <div class="card">
+                <h3>本站用途</h3>
+                <p>本地localhost个人站点，存放所有装机笔记、软件合集、故障修复教程、实拍测评素材，无广告。</p>
+            </div>
+            <div class="card">
+                <h3>更新计划</h3>
+                <p>每周更新硬件测评、装机流程、系统精简脚本、免费工具下载，持续更新电脑相关干货。</p>
+            </div>
+        </div>
+
+        <!-- 硬件测评板块 -->
+        <h2 class="section-title" id="eval">电脑硬件测评</h2>
+        <div class="card-wrap">
+            <div class="card">
+                <h3>笔记本测评</h3>
+                <p>ThinkPad、戴尔、微星二手笔记本评测，超频、续航、游戏性能实测。</p>
+            </div>
+            <div class="card">
+                <h3>CPU/主板</h3>
+                <p>12代、13代、14代酷睿整机搭配方案，性价比组装主机推荐。</p>
+            </div>
+            <div class="card">
+                <h3>外设配件</h3>
+                <p>显示器、键盘、鼠标、散热、电源平价配件实测避坑指南。</p>
+            </div>
+        </div>
+
+        <!-- 装机教程板块 -->
+        <h2 class="section-title" id="install">全套装机教程</h2>
+        <div class="card-wrap">
+            <div class="card">
+                <h3>新手装机步骤</h3>
+                <p>零基础台式机组装图文，走线、BIOS设置、系统安装完整流程。</p>
+            </div>
+            <div class="card">
+                <h3>笔记本升级</h3>
+                <p>内存、硬盘更换教程，拆机清灰、散热改造实操指南。</p>
+            </div>
+            <div class="card">
+                <h3>系统重装优化</h3>
+                <p>Win10/Win11精简安装，关闭弹窗、提升流畅度全套优化脚本。</p>
+            </div>
+        </div>
+
+        <!-- 软件资源板块 -->
+        <h2 class="section-title" id="soft">免费软件资源库</h2>
+        <div class="card-wrap">
+            <div class="card">
+                <h3>系统工具</h3>
+                <p>权限获取、系统精简、驱动管理、一键清理本地工具合集。</p>
+            </div>
+            <div class="card">
+                <h3>编程开发工具</h3>
+                <p>Python、C/C++、HTML开发环境，本地脚本源码分享。</p>
+            </div>
+            <div class="card">
+                <h3>实用办公软件</h3>
+                <p>解压、剪辑、截图、数据处理无广告绿色工具。</p>
+            </div>
+        </div>
+
+        <!-- 视频合集板块 -->
+        <h2 class="section-title" id="video">实拍视频合集</h2>
+        <div class="card-wrap">
+            <div class="card">
+                <h3>装机实拍视频</h3>
+                <p>完整组装主机全过程实拍，本地可存放视频素材。</p>
+            </div>
+            <div class="card">
+                <h3>硬件性能测试</h3>
+                <p>游戏跑分、烤机温度、多任务压力测试实拍素材。</p>
+            </div>
+            <div class="card">
+                <h3>故障维修教程</h3>
+                <p>蓝屏、卡顿、不开机、驱动异常修复实操视频。</p>
+            </div>
+        </div>
+
+        <!-- 留言板 -->
+        <h2 class="section-title" id="msg">本地留言板</h2>
+        <div class="card" style="max-width:700px;margin:0 auto;">
+            <h3>留下你的电脑问题</h3>
+            <textarea style="width:100%;height:120px;padding:12px;margin:15px 0;border:1px solid #ddd;border-radius:8px;" placeholder="输入装机、硬件、系统相关问题..."></textarea>
+            <button class="close-btn">提交留言（本地存储）</button>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <p>文文说电脑 · 本地localhost个人网站 | 紫蓝白主题电脑博主站</p>
+        <p style="margin-top:10px;font-size:14px;">仅本地访问，无外网服务器，所有资源本地存放</p>
+    </footer>
+
+    <script>
+        // 关闭弹窗函数
+        function closePop() {
+            document.getElementById("popMask").style.display = "none";
+        }
+    </script>
+</body>
+</html>
